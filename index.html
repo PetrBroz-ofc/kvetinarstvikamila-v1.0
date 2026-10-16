@@ -613,437 +613,55 @@
 }
 
 
-        /* Reviews Section */
-        /* ============ MODERN GOOGLE REVIEWS SECTION ============ */
-.google-stats {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
-    padding: 2rem;
-    margin-bottom: 3rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
+        /* ============ RECENZE (Google) ============ */
+        .kr-reviews { padding: var(--section-padding); background: #fbf6f3; color: #2f2a28; }
+        .kr-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
+        .kr-eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-color); margin-bottom: .6rem; font-weight: 600; }
+        .kr-intro h2 { font-size: 2.3rem; line-height: 1.15; color: #2f2a28; font-weight: 700; }
+        .kr-summary { display: inline-flex; align-items: center; gap: .9rem; text-decoration: none; color: inherit; padding: .4rem 0; }
+        .kr-score { font-size: 2.6rem; font-weight: 700; line-height: 1; color: #2f2a28; }
+        .kr-summary-side { display: flex; flex-direction: column; gap: .3rem; }
+        .kr-count { font-size: .9rem; color: #7a6f6b; border-bottom: 1px solid transparent; transition: border-color .2s; }
+        .kr-summary:hover .kr-count { border-color: currentColor; }
+        .kr-stars { display: inline-flex; gap: 1px; }
+        .kr-stars svg { width: 14px; height: 14px; fill: #f2b01e; }
+        .kr-stars-lg svg { width: 18px; height: 18px; }
 
-.rating-overview {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 2rem;
-}
+        .kr-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * 1.25rem) / 3); gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding-bottom: 4px; }
+        .kr-track::-webkit-scrollbar { display: none; }
+        .kr-track:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 6px; border-radius: 8px; }
+        .kr-card { scroll-snap-align: start; background: #fff; border: 1px solid #eee3de; border-radius: 14px; padding: 1.4rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+        .kr-card-head { display: flex; align-items: center; gap: .8rem; }
+        .kr-avatar { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 1rem; }
+        .kr-who { display: flex; flex-direction: column; gap: .2rem; min-width: 0; flex: 1; }
+        .kr-who strong { font-size: .98rem; font-weight: 600; color: #2f2a28; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .kr-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .5rem; font-size: .8rem; color: #8c817c; white-space: nowrap; }
+        .kr-g { flex: 0 0 18px; width: 18px; height: 18px; align-self: flex-start; opacity: .9; }
+        .kr-text { font-size: .97rem; line-height: 1.65; color: #4a423f; }
 
-.rating-number {
-    text-align: center;
-    min-width: 180px;
-}
+        .kr-foot { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.75rem; }
+        .kr-arrows { display: flex; gap: .5rem; }
+        .kr-arrow { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #e3d6d0; background: #fff; display: grid; place-items: center; cursor: pointer; transition: border-color .2s, background .2s; }
+        .kr-arrow svg { width: 18px; height: 18px; fill: none; stroke: #2f2a28; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .kr-arrow:hover { border-color: #2f2a28; }
+        .kr-arrow:disabled { opacity: .35; cursor: default; border-color: #e3d6d0; }
+        .kr-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+        .kr-link { color: #2f2a28; font-size: .95rem; text-decoration: none; border-bottom: 1px solid #cdbfb9; padding-bottom: 2px; transition: border-color .2s; }
+        .kr-link:hover { border-color: #2f2a28; }
+        .kr-btn { background: var(--accent-color); color: #fff; text-decoration: none; padding: .75rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: .95rem; transition: background .2s; }
+        .kr-btn:hover { background: #b93f6b; }
 
-.big-rating {
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: white;
-    display: block;
-    line-height: 1;
-}
-
-.stars-large {
-    color: #FFD700;
-    font-size: 1.5rem;
-    margin: 0.5rem 0;
-    letter-spacing: 2px;
-}
-
-.rating-count {
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 0.9rem;
-}
-
-.rating-bars {
-    flex: 1;
-    max-width: 400px;
-}
-
-.rating-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-}
-
-.rating-bar span:first-child {
-    color: white;
-    width: 70px;
-    font-size: 0.9rem;
-}
-
-.rating-bar span:last-child {
-    color: white;
-    width: 40px;
-    text-align: right;
-    font-weight: 600;
-}
-
-.bar-container {
-    flex: 1;
-    height: 8px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.bar-fill {
-    height: 100%;
-    background: linear-gradient(to right, #FFD700, #FFA500);
-    border-radius: 4px;
-    transition: width 1.5s ease-out;
-}
-
-/* Reviews Carousel */
-.reviews-carousel-container {
-    position: relative;
-    margin: 3rem 0;
-    padding: 0 3rem;
-}
-
-.reviews-carousel {
-    display: flex;
-    gap: 1.5rem;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    padding: 1rem 0;
-    scroll-snap-type: x mandatory;
-}
-
-.reviews-carousel::-webkit-scrollbar {
-    display: none;
-}
-
-.review-card.google-review {
-    flex: 0 0 calc(33.333% - 1rem);
-    scroll-snap-align: start;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
-    padding: 1.8rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    min-height: 280px;
-    display: flex;
-    flex-direction: column;
-}
-
-.review-card.google-review:hover {
-    transform: translateY(-10px);
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-}
-
-.review-header {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1.2rem;
-    position: relative;
-}
-
-.reviewer-avatar {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.3rem;
-    margin-right: 1rem;
-    flex-shrink: 0;
-}
-
-.reviewer-info {
-    flex: 1;
-}
-
-.reviewer-info h4 {
-    font-size: 1.1rem;
-    color: white;
-    margin-bottom: 0.3rem;
-}
-
-.review-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.review-stars {
-    color: #FFD700;
-    font-size: 0.9rem;
-}
-
-.review-date {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.85rem;
-}
-
-.google-badge {
-    background: white;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #4285F4;
-    font-size: 1rem;
-    flex-shrink: 0;
-}
-
-.review-text {
-    color: rgba(255, 255, 255, 0.9);
-    line-height: 1.6;
-    font-size: 0.95rem;
-    margin-bottom: 1.2rem;
-    flex: 1;
-    font-style: normal;
-}
-
-.review-photos {
-    display: flex;
-    gap: 8px;
-    margin-top: auto;
-}
-
-.review-photo {
-    width: 60px;
-    height: 60px;
-    border-radius: 8px;
-    background-size: cover;
-    background-position: center;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Carousel Navigation */
-.carousel-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.9);
-    border: none;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    color: var(--accent-color);
-    font-size: 1.2rem;
-    transition: all 0.3s ease;
-    z-index: 10;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-.carousel-nav:hover {
-    background: white;
-    transform: translateY(-50%) scale(1.1);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-}
-
-.carousel-nav.prev {
-    left: 0;
-}
-
-.carousel-nav.next {
-    right: 0;
-}
-
-.carousel-dots {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 2rem;
-}
-
-.dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.dot.active {
-    background: white;
-    transform: scale(1.3);
-}
-
-/* CTA Button */
-.reviews-cta {
-    text-align: center;
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.btn-google-review {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: linear-gradient(135deg, #4285F4, #34A853);
-    color: white;
-    padding: 1rem 2rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1.1rem;
-    transition: all 0.3s ease;
-    box-shadow: 0 6px 20px rgba(66, 133, 244, 0.3);
-}
-
-.btn-google-review:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(66, 133, 244, 0.4);
-    background: linear-gradient(135deg, #3367D6, #2E8B57);
-}
-
-.cta-note {
-    color: rgba(255, 255, 255, 0.8);
-    margin-top: 1rem;
-    font-size: 0.95rem;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Responsive Design for Carousel */
-@media (max-width: 1024px) {
-    .review-card.google-review {
-        flex: 0 0 calc(50% - 1rem);
-    }
-}
-
-@media (max-width: 768px) {
-    .reviews-carousel-container {
-        padding: 0 2.5rem;
-    }
-    
-    .review-card.google-review {
-        flex: 0 0 calc(100% - 1rem);
-    }
-    
-    .rating-overview {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .rating-bars {
-        max-width: 100%;
-    }
-    
-    .carousel-nav {
-        width: 40px;
-        height: 40px;
-        font-size: 1rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .reviews-carousel-container {
-        padding: 0 2rem;
-    }
-    
-    .review-card.google-review {
-        padding: 1.5rem;
-    }
-    
-    .google-stats {
-        padding: 1.5rem;
-    }
-    
-    .big-rating {
-        font-size: 3rem;
-    }
-    
-    .btn-google-review {
-        padding: 0.9rem 1.5rem;
-        font-size: 1rem;
-        width: 100%;
-        justify-content: center;
-    }
-}
-
-/* Animation for bars */
-@keyframes fillBar {
-    from { width: 0; }
-    to { width: var(--target-width); }
-}
-
-.bar-fill {
-    animation: fillBar 1.5s ease-out forwards;
-}
-        .reviews {
-            padding: var(--section-padding);
-            background: linear-gradient(to right, var(--dark-color), #444);
-            color: white;
+        @media (max-width: 980px) {
+            .kr-track { grid-auto-columns: calc((100% - 1.25rem) / 2); }
         }
-
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Zmenšené */
-            gap: 1.5rem; /* Zmenšené */
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .review-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 12px; /* Zmenšené */
-            padding: 1.5rem; /* Zmenšené */
-            transition: var(--transition);
-        }
-
-        .review-card:hover {
-            transform: translateY(-8px); /* Zmenšené */
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .review-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 1.2rem; /* Zmenšené */
-        }
-
-        .review-avatar {
-            width: 50px; /* Zmenšené */
-            height: 50px;
-            border-radius: 50%;
-            overflow: hidden;
-            margin-right: 1rem;
-            background: var(--primary-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.3rem; /* Zmenšené */
-        }
-
-        .review-info h4 {
-            font-size: 1.1rem; /* Zmenšené */
-            margin-bottom: 0.3rem;
-        }
-
-        .review-stars {
-            color: #ffd700;
-            font-size: 0.9rem; /* Zmenšené */
-        }
-
-        .review-text {
-            font-style: italic;
-            line-height: 1.6; /* Zmenšené */
-            font-size: 0.95rem; /* Zmenšené */
+        @media (max-width: 640px) {
+            .kr-intro h2 { font-size: 1.8rem; }
+            .kr-head { align-items: flex-start; }
+            .kr-reviews { padding-left: 0; padding-right: 0; }
+            .kr-track { grid-auto-columns: 84%; gap: .9rem; margin: 0 -1.5rem; padding: 0 1.5rem 4px; scroll-padding: 0 1.5rem; }
+            .kr-card { padding: 1.2rem; }
+            .kr-arrows { display: none; }
+            .kr-actions { width: 100%; justify-content: space-between; }
         }
 
         /* Contact/Order Section */
@@ -1507,54 +1125,6 @@
         max-height: 320px;
     }
 }
-/* NEKONEČNÝ MARATON */
-.reviews-carousel-container {
-    overflow: hidden !important;
-    padding: 0 !important;
-}
-
-.reviews-carousel {
-    display: flex !important;
-    gap: 1.5rem !important;
-    animation: marquee 40s linear infinite !important;
-    width: fit-content !important;
-    flex-wrap: nowrap !important;
-}
-
-.reviews-carousel:hover {
-    animation-play-state: paused !important;
-}
-
-.review-card.google-review {
-    flex: 0 0 380px !important;
-    width: 380px !important;
-}
-
-.marquee-content {
-    display: flex !important;
-    gap: 1.5rem !important;
-    flex-shrink: 0 !important;
-}
-
-@keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(calc(-380px * 5 - 1.5rem * 5)); }
-}
-
-.carousel-nav, .carousel-dots {
-    display: none !important;
-}
-
-@media (max-width: 768px) {
-    .review-card.google-review {
-        flex: 0 0 300px !important;
-        width: 300px !important;
-    }
-    @keyframes marquee {
-        100% { transform: translateX(calc(-300px * 5 - 1rem * 5)); }
-    }
-}
-
     </style>
 </head>
 <body>
@@ -1873,410 +1443,124 @@
     </section>
 
     <!-- Reviews Section - MODERN GOOGLE REVIEWS -->
-<section class="reviews" id="recenze">
-    <div class="container">
-        <div class="section-title">
-            <h2 style="color: white;">Recenze zákazníků z Google</h2>
-            <p style="color: rgba(255,255,255,0.8); max-width: 700px; margin: 1rem auto 0;">Skutečné hodnocení od našich zákazníků</p>
-        </div>
-        
-        <!-- Google Reviews Stats -->
-        <div class="google-stats">
-            <div class="rating-overview">
-                <div class="rating-number">
-                    <span class="big-rating">5</span>
-                    <div class="stars-large">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <span class="rating-count">na základě 11 recenzí</span>
-                </div>
-                <div class="rating-bars">
-                    <div class="rating-bar">
-                        <span>5 hvězd</span>
-                        <div class="bar-container">
-                            <div class="bar-fill" style="width: 100%"></div>
-                        </div>
-                        <span>100%</span>
-                    </div>
-                    <div class="rating-bar">
-                        <span>4 hvězdy</span>
-                        <div class="bar-container">
-                            <div class="bar-empty" style="width: 0%"></div>
-                        </div>
-                        <span>0%</span>
-                    </div>
-                    <div class="rating-bar">
-                        <span>3 hvězdy</span>
-                        <div class="bar-container">
-                            <div class="bar-empty" style="width: 0%"></div>
-                        </div>
-                        <span>0%</span>
-                    </div>
-                    <div class="rating-bar">
-                        <span>2 hvězdy</span>
-                        <div class="bar-container">
-                            <div class="bar-empty" style="width: 0%"></div>
-                        </div>
-                        <span>0%</span>
-                    </div>
-                    <div class="rating-bar">
-                        <span>1 hvězda</span>
-                        <div class="bar-container">
-                            <div class="bar-empty" style="width: 0%"></div>
-                        </div>
-                        <span>0%</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Reviews Carousel -->
-        <div class="reviews-carousel-container">
-            <div class="reviews-carousel" id="reviews-carousel">
-
-                 <!-- Review 5 -->
-                <div class="review-card google-review">
-                    <div class="review-header">
-                        <div class="reviewer-avatar" style="background: #4285F4;">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="reviewer-info">
-                            <h4>Jakub Varga</h4>
-                            <div class="review-meta">
-                                <div class="review-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="review-date">před pár dny</span>
-                            </div>
-                        </div>
-                        <div class="google-badge">
-                            <i class="fab fa-google"></i>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        "Velmi milý přístup paní prodavačky. Poradila vybrat květiny pro přítelkyni jako překvapení, ale trefila se úplně přesně. Příště se tu pro kytičku zase rád zastavím"
-                    </div>
-                </div>
-            
-
-                 <!-- Review 5 -->
-                <div class="review-card google-review">
-                    <div class="review-header">
-                        <div class="reviewer-avatar" style="background: #4285F4;">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="reviewer-info">
-                            <h4>Petr Lhoták</h4>
-                            <div class="review-meta">
-                                <div class="review-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="review-date">před pár dny</span>
-                            </div>
-                        </div>
-                        <div class="google-badge">
-                            <i class="fab fa-google"></i>
-                        </div>
-                    </div>
-                    
-                </div>
-            
-
-                 <!-- Review 5 -->
-                <div class="review-card google-review">
-                    <div class="review-header">
-                        <div class="reviewer-avatar" style="background: #4285F4;">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="reviewer-info">
-                            <h4>Petr Brož</h4>
-                            <div class="review-meta">
-                                <div class="review-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="review-date">před 11 měsící</span>
-                            </div>
-                        </div>
-                        <div class="google-badge">
-                            <i class="fab fa-google"></i>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        "Příjemná obsluha"
-                    </div>
-                </div>
-            
-
-                <!-- Review 5 -->
-                <div class="review-card google-review">
-                    <div class="review-header">
-                        <div class="reviewer-avatar" style="background: #4285F4;">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="reviewer-info">
-                            <h4>Miroslav Laska</h4>
-                            <div class="review-meta">
-                                <div class="review-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="review-date">před rokem</span>
-                            </div>
-                        </div>
-                        <div class="google-badge">
-                            <i class="fab fa-google"></i>
-                        </div>
-                    </div>
-                   
-                </div>
-            
-
-            <!-- Review 5 -->
-                <div class="review-card google-review">
-                    <div class="review-header">
-                        <div class="reviewer-avatar" style="background: #4285F4;">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="reviewer-info">
-                            <h4>FankinCZ</h4>
-                            <div class="review-meta">
-                                <div class="review-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="review-date">před rokem</span>
-                            </div>
-                        </div>
-                        <div class="google-badge">
-                            <i class="fab fa-google"></i>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        "Paní velmi milá, a pomohla mi vybrat kytici pro přítelkyni a udělalo jí to radost."
-                    </div>
-                </div>
-            
-
-            <!-- Review 5 -->
-                <div class="review-card google-review">
-                    <div class="review-header">
-                        <div class="reviewer-avatar" style="background: #4285F4;">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="reviewer-info">
-                            <h4>Petra Havlíčková</h4>
-                            <div class="review-meta">
-                                <div class="review-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="review-date">před rokem</span>
-                            </div>
-                        </div>
-                        <div class="google-badge">
-                            <i class="fab fa-google"></i>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        "Velice příjemná a komunikativní paní majitelka, květiny krásné  👍. Ať se daří a mnoho spokojených dalších zákazníků 😊. …"
-                    </div>
-                </div>
-            
-
-                <!-- Review 5 -->
-                <div class="review-card google-review">
-                    <div class="review-header">
-                        <div class="reviewer-avatar" style="background: #4285F4;">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="reviewer-info">
-                            <h4>Jiri Cach</h4>
-                            <div class="review-meta">
-                                <div class="review-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="review-date">před rokem</span>
-                            </div>
-                        </div>
-                        <div class="google-badge">
-                            <i class="fab fa-google"></i>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        
-                    </div>
-                </div>
-            
-
-                <!-- Review 1 -->
-                <div class="review-card google-review">
-                    <div class="review-header">
-                        <div class="reviewer-avatar" style="background: #4285F4;">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="reviewer-info">
-                            <h4>Beach Volley Vratislavice</h4>
-                            <div class="review-meta">
-                                <div class="review-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="review-date">před 2 lety</span>
-                            </div>
-                        </div>
-                        <div class="google-badge">
-                            <i class="fab fa-google"></i>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        "Přátelský, ale profesionální přístup, určitě přijdu i příště"
-                    </div>
-                    
-                </div>
-                
-                <!-- Review 2 -->
-                <div class="review-card google-review">
-                    <div class="review-header">
-                        <div class="reviewer-avatar" style="background: #EA4335;">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="reviewer-info">
-                            <h4>Dagmar Forejtová</h4>
-                            <div class="review-meta">
-                                <div class="review-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="review-date">před 2 roky</span>
-                            </div>
-                        </div>
-                        <div class="google-badge">
-                            <i class="fab fa-google"></i>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        "Jsem s tímto kvetinarstvim maximálně spokojena - kupovala jsem už nekolik kytic a všechny byly luxusní 👏🤗 …"
-                    </div>
-                </div>
-                
-                <!-- Review 3 -->
-                <div class="review-card google-review">
-                    <div class="review-header">
-                        <div class="reviewer-avatar" style="background: #34A853;">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="reviewer-info">
-                            <h4>Jiřina Petrová</h4>
-                            <div class="review-meta">
-                                <div class="review-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="review-date">před 2 roky</span>
-                            </div>
-                        </div>
-                        <div class="google-badge">
-                            <i class="fab fa-google"></i>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        "Od syna k narozeninám jsem dostala překrásnou kytici z tohoto květinářství.  Dělala mi velkou radost celých 11 dní."
-                    </div>
-                </div>
-                
-                <!-- Review 4 -->
-                <div class="review-card google-review">
-                    <div class="review-header">
-                        <div class="reviewer-avatar" style="background: #FBBC05;">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="reviewer-info">
-                            <h4>Libor Kafka</h4>
-                            <div class="review-meta">
-                                <div class="review-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="review-date">před 2 roky</span>
-                            </div>
-                        </div>
-                        <div class="google-badge">
-                            <i class="fab fa-google"></i>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        "Je mi ctí přidat první recenzi. První den zaplnili prodejnu zákazníci i podporovatelé, všechny přivítala majitelka hosty malým pohoštěním. Vazba květin je bezchybná, ceny přiměřené, paní majitelka milá a komunikativní."
-                    </div>
-                    
-                </div>
-                
-            
-            
-            <!-- Carousel Navigation -->
-            <button class="carousel-nav prev" id="carousel-prev">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-            <button class="carousel-nav next" id="carousel-next">
-                <i class="fas fa-chevron-right"></i>
-            </button>
-            
-            <!-- Carousel Dots -->
-            <div class="carousel-dots" id="carousel-dots">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-            </div>
-        </div>
-        
-        <!-- CTA Button -->
-        <div class="reviews-cta">
-            <a href="https://maps.app.goo.gl/vJgbsNjhYYzFhFfv6" target="_blank" class="btn btn-google-review">
-                <i class="fab fa-google"></i> Zanechte recenzi na Google
-            </a>
-            <p class="cta-note">Vaše hodnocení nám pomáhá zlepšovat služby a inspirovat další zákazníky 🌸</p>
-        </div>
+<section class="kr-reviews" id="recenze">
+  <div class="container">
+    <div class="kr-head">
+      <div class="kr-intro">
+        <p class="kr-eyebrow">Recenze z Googlu</p>
+        <h2>Co o nás říkají zákazníci</h2>
+      </div>
+      <a class="kr-summary" href="https://maps.app.goo.gl/vJgbsNjhYYzFhFfv6" target="_blank" rel="noopener">
+        <span class="kr-score">5,0</span>
+        <span class="kr-summary-side">
+          <span class="kr-stars kr-stars-lg" role="img" aria-label="Průměrné hodnocení 5 z 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span>
+          <span class="kr-count">11 hodnocení na Googlu</span>
+        </span>
+      </a>
     </div>
+
+    <div class="kr-track" id="krTrack" tabindex="0" aria-label="Recenze zákazníků">
+        <article class="kr-card">
+          <div class="kr-card-head">
+            <span class="kr-avatar" style="background:#c96a8a" aria-hidden="true">J</span>
+            <div class="kr-who">
+              <strong>Jakub Varga</strong>
+              <span class="kr-meta"><span class="kr-stars" role="img" aria-label="5 z 5 hvězd"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span>před pár dny</span>
+            </div>
+            <svg class="kr-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+          </div>
+          <p class="kr-text">Velmi milý přístup paní prodavačky. Poradila vybrat květiny pro přítelkyni jako překvapení, ale trefila se úplně přesně. Příště se tu pro kytičku zase rád zastavím</p>
+        </article>
+        <article class="kr-card">
+          <div class="kr-card-head">
+            <span class="kr-avatar" style="background:#8a9a5b" aria-hidden="true">P</span>
+            <div class="kr-who">
+              <strong>Petr Brož</strong>
+              <span class="kr-meta"><span class="kr-stars" role="img" aria-label="5 z 5 hvězd"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span>před 11 měsíci</span>
+            </div>
+            <svg class="kr-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+          </div>
+          <p class="kr-text">Příjemná obsluha</p>
+        </article>
+        <article class="kr-card">
+          <div class="kr-card-head">
+            <span class="kr-avatar" style="background:#b5835a" aria-hidden="true">F</span>
+            <div class="kr-who">
+              <strong>FankinCZ</strong>
+              <span class="kr-meta"><span class="kr-stars" role="img" aria-label="5 z 5 hvězd"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span>před rokem</span>
+            </div>
+            <svg class="kr-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+          </div>
+          <p class="kr-text">Paní velmi milá, a pomohla mi vybrat kytici pro přítelkyni a udělalo jí to radost.</p>
+        </article>
+        <article class="kr-card">
+          <div class="kr-card-head">
+            <span class="kr-avatar" style="background:#6b8fa3" aria-hidden="true">P</span>
+            <div class="kr-who">
+              <strong>Petra Havlíčková</strong>
+              <span class="kr-meta"><span class="kr-stars" role="img" aria-label="5 z 5 hvězd"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span>před rokem</span>
+            </div>
+            <svg class="kr-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+          </div>
+          <p class="kr-text">Velice příjemná a komunikativní paní majitelka, květiny krásné 👍. Ať se daří a mnoho spokojených dalších zákazníků 😊. …</p>
+        </article>
+        <article class="kr-card">
+          <div class="kr-card-head">
+            <span class="kr-avatar" style="background:#9b7bb0" aria-hidden="true">B</span>
+            <div class="kr-who">
+              <strong>Beach Volley Vratislavice</strong>
+              <span class="kr-meta"><span class="kr-stars" role="img" aria-label="5 z 5 hvězd"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span>před 2 lety</span>
+            </div>
+            <svg class="kr-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+          </div>
+          <p class="kr-text">Přátelský, ale profesionální přístup, určitě přijdu i příště</p>
+        </article>
+        <article class="kr-card">
+          <div class="kr-card-head">
+            <span class="kr-avatar" style="background:#c4895f" aria-hidden="true">D</span>
+            <div class="kr-who">
+              <strong>Dagmar Forejtová</strong>
+              <span class="kr-meta"><span class="kr-stars" role="img" aria-label="5 z 5 hvězd"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span>před 2 roky</span>
+            </div>
+            <svg class="kr-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+          </div>
+          <p class="kr-text">Jsem s tímto kvetinarstvim maximálně spokojena - kupovala jsem už nekolik kytic a všechny byly luxusní 👏🤗 …</p>
+        </article>
+        <article class="kr-card">
+          <div class="kr-card-head">
+            <span class="kr-avatar" style="background:#5f9a8a" aria-hidden="true">J</span>
+            <div class="kr-who">
+              <strong>Jiřina Petrová</strong>
+              <span class="kr-meta"><span class="kr-stars" role="img" aria-label="5 z 5 hvězd"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span>před 2 roky</span>
+            </div>
+            <svg class="kr-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+          </div>
+          <p class="kr-text">Od syna k narozeninám jsem dostala překrásnou kytici z tohoto květinářství. Dělala mi velkou radost celých 11 dní.</p>
+        </article>
+        <article class="kr-card">
+          <div class="kr-card-head">
+            <span class="kr-avatar" style="background:#a36b6b" aria-hidden="true">L</span>
+            <div class="kr-who">
+              <strong>Libor Kafka</strong>
+              <span class="kr-meta"><span class="kr-stars" role="img" aria-label="5 z 5 hvězd"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span>před 2 roky</span>
+            </div>
+            <svg class="kr-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+          </div>
+          <p class="kr-text">Je mi ctí přidat první recenzi. První den zaplnili prodejnu zákazníci i podporovatelé, všechny přivítala majitelka hosty malým pohoštěním. Vazba květin je bezchybná, ceny přiměřené, paní majitelka milá a komunikativní.</p>
+        </article>
+    </div>
+
+    <div class="kr-foot">
+      <div class="kr-arrows">
+        <button type="button" class="kr-arrow" id="krPrev" aria-label="Předchozí recenze"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" class="kr-arrow" id="krNext" aria-label="Další recenze"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="kr-actions">
+        <a class="kr-link" href="https://maps.app.goo.gl/vJgbsNjhYYzFhFfv6" target="_blank" rel="noopener">Všechny recenze na Googlu</a>
+        <a class="kr-btn" href="https://maps.app.goo.gl/vJgbsNjhYYzFhFfv6" target="_blank" rel="noopener">Napsat recenzi</a>
+      </div>
+    </div>
+  </div>
 </section>
 
     <!-- Contact/Order Section -->
@@ -3926,134 +3210,25 @@ function processUserQuery(query) {
         
         // Asistent se otevírá jen po kliknutí na tlačítko, nikdy sám.
     });
-    // Google Reviews Carousel
+    // Recenze: posun šipkami
 document.addEventListener('DOMContentLoaded', function() {
-    const carousel = document.getElementById('reviews-carousel');
-    const prevBtn = document.getElementById('carousel-prev');
-    const nextBtn = document.getElementById('carousel-next');
-    const dots = document.querySelectorAll('.carousel-dots .dot');
-    const reviewCards = document.querySelectorAll('.review-card.google-review');
-    
-    let currentIndex = 0;
-    const cardWidth = reviewCards[0].offsetWidth + 24; // width + gap
-    
-    // Calculate visible cards based on screen size
-    function getVisibleCards() {
-        if (window.innerWidth <= 768) return 1;
-        if (window.innerWidth <= 1024) return 2;
-        return 3;
-    }
-    
-    // Update carousel position
-    function updateCarousel() {
-        const visibleCards = getVisibleCards();
-        const maxIndex = Math.max(0, reviewCards.length - visibleCards);
-        
-        // Clamp currentIndex
-        currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
-        
-        // Calculate scroll position
-        const scrollPosition = currentIndex * cardWidth;
-        carousel.scrollTo({
-            left: scrollPosition,
-            behavior: 'smooth'
-        });
-        
-        // Update dots
-        dots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === Math.floor(currentIndex / visibleCards));
-        });
-    }
-    
-    // Next button
-    nextBtn.addEventListener('click', function() {
-        const visibleCards = getVisibleCards();
-        const maxIndex = Math.max(0, reviewCards.length - visibleCards);
-        
-        if (currentIndex < maxIndex) {
-            currentIndex++;
-            updateCarousel();
-        }
-    });
-    
-    // Previous button
-    prevBtn.addEventListener('click', function() {
-        if (currentIndex > 0) {
-            currentIndex--;
-            updateCarousel();
-        }
-    });
-    
-    // Dot navigation
-    dots.forEach((dot, index) => {
-        dot.addEventListener('click', function() {
-            currentIndex = index * getVisibleCards();
-            updateCarousel();
-        });
-    });
-    
-    // Auto-scroll every 5 seconds
-    let autoScroll = setInterval(() => {
-        const visibleCards = getVisibleCards();
-        const maxIndex = Math.max(0, reviewCards.length - visibleCards);
-        
-        if (currentIndex < maxIndex) {
-            currentIndex++;
-        } else {
-            currentIndex = 0;
-        }
-        updateCarousel();
-    }, 5000);
-    
-    // Pause auto-scroll on hover
-    carousel.addEventListener('mouseenter', () => {
-        clearInterval(autoScroll);
-    });
-    
-    carousel.addEventListener('mouseleave', () => {
-        autoScroll = setInterval(() => {
-            const visibleCards = getVisibleCards();
-            const maxIndex = Math.max(0, reviewCards.length - visibleCards);
-            
-            if (currentIndex < maxIndex) {
-                currentIndex++;
-            } else {
-                currentIndex = 0;
-            }
-            updateCarousel();
-        }, 5000);
-    });
-    
-    // Handle window resize
-    window.addEventListener('resize', function() {
-        cardWidth = reviewCards[0].offsetWidth + 24;
-        updateCarousel();
-    });
-    
-    // Initialize
-    updateCarousel();
-    
-    // Animate rating bars on scroll
-    const observerOptions = {
-        threshold: 0.5
+    const track = document.getElementById('krTrack');
+    const prev = document.getElementById('krPrev');
+    const next = document.getElementById('krNext');
+    if (!track || !prev || !next) return;
+    const step = () => {
+        const card = track.querySelector('.kr-card');
+        return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
     };
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const bars = entry.target.querySelectorAll('.bar-fill');
-                bars.forEach(bar => {
-                    const width = bar.style.width;
-                    bar.style.width = '0';
-                    setTimeout(() => {
-                        bar.style.width = width;
-                    }, 300);
-                });
-            }
-        });
-    }, observerOptions);
-    
-    observer.observe(document.querySelector('.google-stats'));
+    const update = () => {
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
 });
 </script>
 
