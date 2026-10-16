@@ -2587,9 +2587,9 @@
             });
         });
     </script>
-    <!-- AI Chatbot Widget -->
+    <!-- FAQ asistent -->
 <style>
-    /* Styly pro AI Chatbot */
+    /* Styly pro FAQ asistenta */
     #chatbot-container {
         position: fixed;
         bottom: 30px;
@@ -3191,20 +3191,20 @@
 
 <div id="chatbot-container">
     <button id="chatbot-toggle" aria-label="Otevřít chat">
-        <i class="fas fa-robot"></i>
-        <span>AI Asistent</span>
+        <i class="fas fa-circle-question"></i>
+        <span>FAQ asistent</span>
     </button>
     
     <div id="chatbot-window">
         <div id="chat-header">
-            <h3><i class="fas fa-robot"></i> Květinářství Kamila AI</h3>
+            <h3><i class="fas fa-circle-question"></i> FAQ asistent</h3>
             <button id="chat-close" aria-label="Zavřít chat">×</button>
         </div>
         
         <div id="chat-messages">
             <!-- Zprávy budou přidávány dynamicky -->
             <div class="message bot-message">
-                Ahoj! Jsem AI asistent Květinářství Kamila. Jak vám mohu pomoci? 😊
+                Ahoj! Jsem FAQ asistent Květinářství Kamila. Jak vám mohu pomoci? 😊
             </div>
         </div>
         
@@ -3747,7 +3747,7 @@ function processUserQuery(query) {
         // ============ POZDRAVY / ÚVOD ============
         else if (/(ahoj|čau|cau|zdar|nazdar|dobrý den|dobry den|dobrý večer|dobry vecer|dobré ráno|dobre rano|dobrý podvečer|dobry podvečer|hello|hi|hey|yo|čus|cus|čauky|čauky lidi|čauky lidičky|čauky všichni|ahojky|ahojte|čaujte|čaujte vsichni|dobre odpoledne|dobré odpoledne|dobrý poledne|dobry poledne|pozdrav|pozdravy|jak se máš|jak se mas|jak se máte|jak se mate|jak je|jak se daří|jak se dari|jak to jde|jak to jde|co je nového|co je noveho|co nového|co noveho)/.test(lowerQuery)) {
             response = "👋 <strong>Ahoj! Vítejte u Květinářství Kamila!</strong> 😊<br><br>" +
-                       "Jsem váš AI asistent a jsem tu, abych vám pomohl s výběrem květin, zodpověděl dotazy nebo vás nasměroval k objednávce.<br><br>" +
+                       "Jsem váš FAQ asistent a jsem tu, abych vám pomohl s výběrem květin, zodpověděl dotazy nebo vás nasměroval k objednávce.<br><br>" +
                        "📌 <strong>Na co se mě můžete zeptat:</strong><br>" +
                        "• Otevírací doba a kontakty<br>" +
                        "• Ceny květin a kytic<br>" +
@@ -3768,7 +3768,7 @@ function processUserQuery(query) {
                        "📱 Instagram: @kvetinarstvi.kamila<br><br>" +
                        "Těšíme se na vaši návštěvu nebo objednávku!<br><br>" +
                        "S pozdravem,<br>" +
-                       "AI asistent Květinářství Kamila 🌸";
+                       "FAQ asistent Květinářství Kamila 🌸";
         }
         
         // ============ NEGATIVNÍ / STÍŽNOSTI ============
@@ -3790,7 +3790,7 @@ function processUserQuery(query) {
         // ============ VTIPY / SARKASMUS ============
         else if (/(vtip|vtípek|vtipný|vtipny|vtipná|vtipna|vtipné|vtipne|vtipálek|vtipalek|sranda|srandista|srandistka|žert|zert|žertovat|zertovat|legrace|legrační|legracni|vtipkujete|vtipkujes|sarkasmus|sarkastický|sarkasticky|ironie|ironický|ironicky|smích|smíchy|humor|humorný|humorny|komedie|komik|komický|komicky|baviš mě|bavis me|pobavil jsi mě|pobavil jsi me|pobavil si mě|pobavil si me|směju se|smeju se|smějeme se|smejeme se|ha ha|haha|hihi|hehe|hoho|checht|chechtám se|chechtam se)/.test(lowerQuery)) {
             response = "😄 <strong>To je ale vtipálek!</strong> 🌸<br><br>" +
-                       "Jako AI asistent mám také smysl pro humor, ale raději vám pomůžu s výběrem květin!<br><br>" +
+                       "Jako FAQ asistent mám také smysl pro humor, ale raději vám pomůžu s výběrem květin!<br><br>" +
                        "📌 <strong>Vtipný fakt o květinách:</strong><br>" +
                        "Věděli jste, že některé květiny dokážou 'spát'? Tulipány se na noc zavírají!<br><br>" +
                        "🌺 <strong>Vtipná nabídka:</strong><br>" +
@@ -3841,7 +3841,7 @@ function processUserQuery(query) {
         // ============ DEFAULT ODPOVĚĎ ============
         else {
             response = "🤔 <strong>Promiňte, úplně nerozumím vašemu dotazu.</strong><br><br>" +
-                       "Jsem AI asistent Květinářství Kamila a nejlépe rozumím těmto tématům:<br><br>" +
+                       "Jsem FAQ asistent Květinářství Kamila a nejlépe rozumím těmto tématům:<br><br>" +
                        "🌺 <strong>Květiny a ceny:</strong><br>" +
                        "• Otevírací doba<br>" +
                        "• Ceník květin a kytic<br>" +
@@ -3908,23 +3908,7 @@ function processUserQuery(query) {
             addMessage(welcomeMessage);
         }, 1500);
         
-        // Automatické otevření po 10 sekundách nečinnosti
-        let userInteracted = false;
-        
-        document.addEventListener('click', function() {
-            userInteracted = true;
-        });
-        
-        setTimeout(() => {
-            if (!userInteracted && !chatbotWindow.classList.contains('active')) {
-                chatbotToggle.classList.add('active');
-                chatbotWindow.classList.add('active');
-                
-                setTimeout(() => {
-                    userInput.focus();
-                }, 300);
-            }
-        }, 10000);
+        // Asistent se otevírá jen po kliknutí na tlačítko, nikdy sám.
     });
     // Google Reviews Carousel
 document.addEventListener('DOMContentLoaded', function() {
