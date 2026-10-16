@@ -13,6 +13,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Květinářství Kamila | Luxusní květiny v Liberci</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#d4507f">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* Reset a základní styly */
@@ -1200,6 +1205,18 @@
         .footer-social-icon:hover {
             background-color: var(--accent-color);
             transform: translateY(-5px);
+        }
+
+        .copyright .credit-link {
+            color: #ccc;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(204, 204, 204, .4);
+            transition: color .2s, border-color .2s;
+        }
+
+        .copyright .credit-link:hover {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
         }
 
         .copyright {
@@ -2390,8 +2407,7 @@
             </div>
         </div>
         <div class="copyright">
-            <p>Vytvořil Petr Brož a Lea Hušková </p> 
-            <p>www.broz-petr.cz</p>
+            <p>Web vytvořilo <a href="https://pebmedia.cz" target="_blank" rel="noopener" class="credit-link">PEBMedia</a></p>
             <p>&copy; 2025 Květinářství Kamila. Všechna práva vyhrazena.</p>
             <p>IČO: 06644392 | Datová schránka: zbqv4hk</p>
         </div>
